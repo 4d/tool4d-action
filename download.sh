@@ -90,6 +90,16 @@ if [[ "$product_line" == "vcs" ]] || [[ "$version" == "vcs" ]]; then
     fi
     echo "git branch=$git_branch"
 
+    # Branches like integrate/ACI0106667/21.x, user/ACI0106667-21.x or
+    # feature/21R5-foo target a release branch: extract it from the name.
+    if [[ "$git_branch" != "main" ]] && ! [[ "$git_branch" =~ ^([0-9]+\.[xX]|[0-9]+R[0-9]+)$ ]]; then
+        release_regex='^(.*[/_-])?([0-9]+\.[xX]|[0-9]+R[0-9]+)([/_.-].*)?$'
+        if [[ "$git_branch" =~ $release_regex ]]; then
+            git_branch="${BASH_REMATCH[2]}"
+            echo "Found release branch from branch name: $git_branch"
+        fi
+    fi
+
     if [ "$git_branch" == "main" ]; then
         product_line="$git_branch"
         version="$git_branch"
