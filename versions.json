@@ -54,10 +54,15 @@
         "version": "main",
         "build": "300037"
       },
-      "21R5": "100066"
+      "21R5": "100066",
+      "21R6": {
+        "product_line": "main",
+        "version": "main",
+        "build": "301584"
+      }
     },
     "main": {
-      "main": "300037"
+      "main": "301584"
     }
   }
 }
